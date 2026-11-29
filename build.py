@@ -132,7 +132,8 @@ def _parse_post(md_path: Path, category: str) -> Post:
     title = str(meta.get("title", slug.replace("-", " ").title()))
     description = str(meta.get("description", ""))
     date_str = str(meta.get("date", date.today().isoformat()))
-    tags = [str(t) for t in (meta.get("tags") or [])]
+    raw_tags = meta.get("tags") or []
+    tags = [str(t) for t in raw_tags] if isinstance(raw_tags, list) else [str(raw_tags)]
     words = len(body.split())
     read_minutes = max(1, round(words / 200))
     body_html = markdown.markdown(body, extensions=["tables", "fenced_code"])

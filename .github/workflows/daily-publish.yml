@@ -46,8 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add content/
-          git diff --staged --quiet || git commit -m "chore: auto-publish daily AI guides"
-          git push
+          git diff --staged --quiet || (git commit -m "chore: auto-publish daily AI guides" && git pull --rebase && git push)
 
       - name: Setup Pages
         id: pages

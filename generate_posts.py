@@ -9,6 +9,7 @@ from openai import AzureOpenAI
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
+import yaml
 
 from config import CATEGORIES, settings
 
@@ -37,6 +38,7 @@ def _call_azure(prompt: str) -> str:
         azure_endpoint=settings.azure_openai_endpoint,
         api_key=settings.azure_openai_api_key,
         api_version=settings.azure_openai_api_version,
+        timeout=60.0,
     )
     resp = client.chat.completions.create(
         model=settings.azure_openai_chat_deployment,
@@ -53,7 +55,10 @@ def _call_azure(prompt: str) -> str:
 def _call_gemini(prompt: str) -> str:
     if not settings.gemini_api_key:
         raise ValueError("Missing GEMINI_API_KEY")
-    client = genai.Client(api_key=settings.gemini_api_key)
+    client = genai.Client(
+        api_key=settings.gemini_api_key,
+        http_options=types.HttpOptions(timeout=60_000),
+    )
     candidates: list[str] = []
     for m in (settings.gemini_model, "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"):
         if m and m not in candidates:
@@ -81,6 +86,13 @@ def _call_gemini(prompt: str) -> str:
     raise last_err or RuntimeError("All Gemini models failed")
 
 
+def _parse_json_payload(raw: str) -> dict:
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL).strip()
+    return json.loads(cleaned)
+
+
 def _generate_json(prompt: str, provider: str | None) -> GeneratedArticle:
     primary = (provider or settings.llm_provider).lower()
     order = [primary] + [p for p in ("azure", "gemini") if p != primary]
@@ -88,7 +100,7 @@ def _generate_json(prompt: str, provider: str | None) -> GeneratedArticle:
     for p in order:
         try:
             raw = _call_azure(prompt) if p == "azure" else _call_gemini(prompt)
-            return GeneratedArticle.model_validate(json.loads(raw))
+            return GeneratedArticle.model_validate(_parse_json_payload(raw))
         except Exception as exc:
             last_err = exc
             print(f"[generate_posts] Provider '{p}' failed ({exc}); trying fallback...")
@@ -111,20 +123,23 @@ Return JSON with exact keys:
 }}"""
 
     article = _generate_json(prompt, provider)
-    slug = _slugify(article.title)
-    out_path = settings.content_dir / category_slug / f"{slug}.md"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    base_slug = _slugify(article.title)
+    cat_dir = settings.content_dir / category_slug
+    cat_dir.mkdir(parents=True, exist_ok=True)
+    out_path = cat_dir / f"{base_slug}.md"
+    suffix = 2
+    while out_path.exists():
+        out_path = cat_dir / f"{base_slug}-{suffix}.md"
+        suffix += 1
 
-    tags_yaml = ", ".join(f'"{t}"' for t in article.tags[:6])
-    frontmatter = (
-        f"---\n"
-        f'title: "{article.title.replace(chr(34), "")}"\n'
-        f'description: "{article.description.replace(chr(34), "")}"\n'
-        f"category: {category_slug}\n"
-        f"date: {date.today().isoformat()}\n"
-        f"tags: [{tags_yaml}]\n"
-        f"---\n\n"
-    )
+    meta = {
+        "title": article.title.strip(),
+        "description": article.description.strip(),
+        "category": category_slug,
+        "date": date.today().isoformat(),
+        "tags": [str(t).strip() for t in article.tags[:6] if str(t).strip()],
+    }
+    frontmatter = "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip() + "\n---\n\n"
     out_path.write_text(frontmatter + article.body_markdown.strip() + "\n", encoding="utf-8")
     return out_path
 
