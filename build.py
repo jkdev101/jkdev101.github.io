@@ -273,6 +273,10 @@ def build_site() -> int:
             f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n",
             encoding="utf-8",
         )
+    (settings.dist_dir / "googlea610356f0fe17eeb.html").write_text(
+        "google-site-verification: googlea610356f0fe17eeb.html\n",
+        encoding="utf-8",
+    )
 
     print(f"Built {len(posts)} posts into {settings.dist_dir}/")
     return len(posts)
