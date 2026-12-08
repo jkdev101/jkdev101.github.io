@@ -93,6 +93,7 @@ def _render_layout(title: str, description: str, content_html: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(title)} | {html.escape(settings.site_name)}</title>
   <meta name="description" content="{html.escape(description)}" />
+  <meta name="google-site-verification" content="TULKYt3RUgMf32ZOzpOu1Zg8N_4RwyiGE_ylS8lD5ps" />
   {_adsense_head()}
   <style>{BASE_CSS}</style>
 </head>
