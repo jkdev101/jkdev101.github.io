@@ -55,7 +55,8 @@ jobs:
       - name: Build static site
         env:
           SITE_NAME: ${{ vars.SITE_NAME || 'SmartStack Hub' }}
-          SITE_URL: ${{ steps.pages.outputs.base_url || vars.SITE_URL }}
+          SITE_URL: ${{ steps.pages.outputs.base_url || vars.SITE_URL || 'https://jkdev101.github.io' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '' }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID || '' }}
         run: python build.py
 

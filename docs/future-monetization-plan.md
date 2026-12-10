@@ -1,7 +1,7 @@
 # SmartStack Hub — Future Growth & Monetization Plan
 
-**Live Site:** https://jkdev101.github.io/niche-blog-factory/  
-**Repository:** https://github.com/jkdev101/niche-blog-factory  
+**Live Site:** https://jkdev101.github.io/  
+**Repository:** https://github.com/jkdev101/jkdev101.github.io  
 **Monthly Hosting Cost:** \$0/month (GitHub Pages + GitHub Actions + Gemini API free tier)
 
 ---
@@ -20,7 +20,7 @@
 
 ### Phase 1: Indexing & Content Foundation (Weeks 1–2)
 - [ ] Let the daily workflow grow the blog from **8 posts to 40–60+ posts**.
-- [ ] Submit `https://jkdev101.github.io/niche-blog-factory/sitemap.xml` to **Google Search Console** so Google starts indexing your articles.
+- [ ] Submit `https://jkdev101.github.io/sitemap.xml` to **Google Search Console** so Google starts indexing your articles.
 - [ ] Submit the sitemap to **Bing Webmaster Tools** as well (also feeds DuckDuckGo & Yahoo).
 - [ ] Review generated posts weekly and manually polish top-performing guides with real screenshots or personal tips.
 

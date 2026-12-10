@@ -67,7 +67,7 @@ AFFILIATE_CTAS: dict[str, dict[str, str]] = {
     },
 }
 
-_DEFAULT_SITE_URL = os.getenv("SITE_URL", "https://example.github.io/niche-blog-factory").rstrip("/")
+_DEFAULT_SITE_URL = os.getenv("SITE_URL", "https://jkdev101.github.io").rstrip("/")
 
 
 @dataclass(frozen=True)

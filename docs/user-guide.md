@@ -2,8 +2,8 @@
 
 This guide explains how to manage, update, and publish articles on **SmartStack Hub** without needing to touch complex code.
 
-**Live Site:** https://jkdev101.github.io/niche-blog-factory/  
-**GitHub Repo:** https://github.com/jkdev101/niche-blog-factory
+**Live Site:** https://jkdev101.github.io/  
+**GitHub Repo:** https://github.com/jkdev101/jkdev101.github.io
 
 ---
 
