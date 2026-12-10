@@ -214,16 +214,13 @@ def build_site() -> int:
     for p in posts:
         post_dir = settings.dist_dir / p.category / p.slug
         post_dir.mkdir(parents=True, exist_ok=True)
-        ad_block = '<div class="ad-slot">Advertisement</div>' if settings.adsense_client_id else ""
         tags_html = "".join(f'<span class="badge">#{html.escape(t)}</span>' for t in p.tags)
         art_html = (
             f'<article>'
             f'<div class="meta"><a href="{_url(f"/{p.category}/")}">{html.escape(CATEGORIES[p.category]["name"])}</a> · {html.escape(p.date_str)} · {p.read_minutes} min read</div>'
             f'<h1>{html.escape(p.title)}</h1>'
-            f'{ad_block}'
             f'{p.body_html}'
             f'{_affiliate_cta(p.category)}'
-            f'{ad_block}'
             f'<div style="margin-top:20px;">{tags_html}</div>'
             f'</article>'
         )
