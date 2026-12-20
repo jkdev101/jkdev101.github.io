@@ -266,7 +266,7 @@ def build_site() -> int:
         encoding="utf-8",
     )
     if settings.adsense_client_id:
-        pub_id = settings.adsense_client_id.replace("ca-", "")
+        pub_id = settings.adsense_client_id.replace("ca-pub-8551569150338218", "")
         (settings.dist_dir / "ads.txt").write_text(
             f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n",
             encoding="utf-8",
